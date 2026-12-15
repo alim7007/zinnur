@@ -1,0 +1,570 @@
+############## PROJECT TREE ##############
+
+.gitignore
+AGENTS.md
+README.md
+app/globals.css
+app/layout.tsx
+app/page.tsx
+eslint.config.mjs
+lib/translations.ts
+next.config.ts
+package.json
+public/file.svg
+public/globe.svg
+public/images/single.png
+public/next.svg
+public/vercel.svg
+public/window.svg
+tsconfig.json
+
+############## FILE CONTENTS ##############
+
+
+============================================================
+FILE: lib/translations.ts
+============================================================
+
+export type Language = "tg" | "ru";
+
+export const translations = {
+  tg: {
+    navHome: "Асосӣ", navProducts: "Маҳсулот", navAbout: "Дар бораи мо", navContact: "Тамос",
+    order: "Фармоиш додан", heroEyebrow: "ОБИ ЧАШМАГИИ ZINNUR",
+    heroTitle: "Оби тоза барои ҳар рӯзи шумо",
+    heroText: "Оби нӯшокии ZINNUR — барои хона, оила ва ҷойи кори шумо.",
+    heroCta: "Интихоби об", heroSecondary: "Чӣ тавр фармоиш додан",
+    badge: "19 литр", statsTitle: "ZINNUR — интихоби қулай барои ҳар рӯз",
+    statOne: "Ҳаҷми як бутилка", statTwo: "Фармоиш барои хона", statThree: "Барои корхона", statFour: "Расонидан ба суроға",
+    productsTitle: "Маҳсулоти мо", productsText: "Миқдори мувофиқро интихоб кунед.",
+    single: "Як бутилка", homePack: "Маҷмӯаи хона", officePack: "Маҷмӯаи корӣ",
+    bottle: "бутилкаи 19-литра", bottles: "бутилка", select: "Интихоб кардан",
+    popular: "Маъруф", addOns: "Иловаҳо", pump: "Помпаи барқӣ", deposit: "Гарави бутилка",
+    add: "Илова кардан", journeyTitle: "Роҳи об то хонаи шумо",
+    journeyText: "Аз манбаъ то расонидан — ҳар қадам муҳим аст.",
+    source: "Манбаи об", purification: "Тозакунии об", delivery: "Расонидан",
+    sourceText: "Маълумот дар бораи манбаи обро ин ҷо илова кунед.",
+    purificationText: "Маълумоти воқеии раванди тозакуниро ин ҷо илова кунед.",
+    deliveryText: "Фармоишро ба суроғаи шумо мерасонем.",
+    gameTitle: "Бозии қатраҳои об", gameText: "Барои гирифтани хол тугмаро пахш кунед.",
+    play: "Бозӣ кардан", score: "Хол", cartTitle: "Сабади харид", emptyCart: "Сабади шумо ҳоло холӣ аст.",
+    subtotal: "Ҳамагӣ", deliveryFee: "Нархи расонидан", total: "Ҷамъ",
+    checkout: "Расмӣ кардани фармоиш", address: "Суроғаи расонидан",
+    addressPlaceholder: "Шаҳр, кӯча, хона", phone: "Рақами телефон / Telegram",
+    phonePlaceholder: "+992 ...", time: "Вақти расонидан", timeChoose: "Вақтро интихоб кунед",
+    morning: "Субҳ", afternoon: "Нимаи рӯз", evening: "Бегоҳ",
+    placeOrder: "Фармоиш додан", close: "Пӯшидан", remove: "Нест кардан",
+    orderNotice: "Ин намоиши санҷишӣ аст. Барои қабули фармоиш сервер ва Telegram/API пайваст кардан лозим аст.",
+    footerText: "Оби нӯшокӣ барои хона ва кор.", rights: "Ҳамаи ҳуқуқҳо ҳифз шудаанд.",
+    language: "Забон", currencyNote: "Нархҳо намунавӣ мебошанд — пеш аз нашр онҳоро иваз кунед."
+  },
+  ru: {
+    navHome: "Главная", navProducts: "Продукция", navAbout: "О нас", navContact: "Контакты",
+    order: "Заказать", heroEyebrow: "РОДНИКОВАЯ ВОДА ZINNUR",
+    heroTitle: "Чистая вода на каждый день",
+    heroText: "Питьевая вода ZINNUR — для вашего дома, семьи и рабочего пространства.",
+    heroCta: "Выбрать воду", heroSecondary: "Как заказать",
+    badge: "19 литров", statsTitle: "ZINNUR — удобный выбор на каждый день",
+    statOne: "Объём одной бутыли", statTwo: "Заказ для дома", statThree: "Для офиса", statFour: "Доставка по адресу",
+    productsTitle: "Наша продукция", productsText: "Выберите подходящее количество.",
+    single: "Одна бутыль", homePack: "Домашний набор", officePack: "Офисный набор",
+    bottle: "бутыль 19 л", bottles: "бутыли", select: "Выбрать",
+    popular: "Популярное", addOns: "Дополнительно", pump: "Электрическая помпа", deposit: "Залог за бутыль",
+    add: "Добавить", journeyTitle: "Путь воды до вашего дома",
+    journeyText: "От источника до доставки — важен каждый этап.",
+    source: "Источник воды", purification: "Очистка воды", delivery: "Доставка",
+    sourceText: "Добавьте здесь информацию об источнике воды.",
+    purificationText: "Добавьте подтверждённую информацию о процессе очистки.",
+    deliveryText: "Доставим заказ по указанному вами адресу.",
+    gameTitle: "Игра «Капли воды»", gameText: "Нажимайте кнопку, чтобы набирать очки.",
+    play: "Играть", score: "Очки", cartTitle: "Корзина", emptyCart: "Ваша корзина пока пуста.",
+    subtotal: "Подытог", deliveryFee: "Доставка", total: "Итого",
+    checkout: "Оформление заказа", address: "Адрес доставки",
+    addressPlaceholder: "Город, улица, дом", phone: "Телефон / Telegram",
+    phonePlaceholder: "+992 ...", time: "Время доставки", timeChoose: "Выберите время",
+    morning: "Утро", afternoon: "День", evening: "Вечер",
+    placeOrder: "Оформить заказ", close: "Закрыть", remove: "Удалить",
+    orderNotice: "Это демонстрационная форма. Для приёма заказов нужно подключить сервер и Telegram/API.",
+    footerText: "Питьевая вода для дома и работы.", rights: "Все права защищены.",
+    language: "Язык", currencyNote: "Цены примерные — замените их перед публикацией."
+  }
+} as const;
+
+export type TranslationKey = keyof typeof translations.tg;
+
+
+============================================================
+FILE: public/images/single.png
+============================================================
+
+[binary file skipped]
+
+
+============================================================
+FILE: .gitignore
+============================================================
+
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+
+============================================================
+FILE: AGENTS.md
+============================================================
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->
+
+
+============================================================
+FILE: README.md
+============================================================
+
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+============================================================
+FILE: app/globals.css
+============================================================
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--blue:#0756b8;--deep:#06336f;--cyan:#42c8f4;--ink:#082b52;--muted:#66809b;--pale:#edf8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,Arial,sans-serif;color:var(--ink);background:#f7fbff}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-header{height:82px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#ffffffed;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);border-bottom:1px solid #dcecf8}.logo{font-weight:800;font-size:27px;letter-spacing:7px;color:#0756b8}.logo span{font-size:10px;vertical-align:top;letter-spacing:0}.site-header nav{display:flex;gap:32px;color:#47647e;font-size:14px}.site-header nav a:hover{color:var(--blue)}.header-actions{display:flex;gap:10px}.lang-switch,.cart-button{border:1px solid #c9dfef;border-radius:30px;background:white;color:var(--blue);padding:10px 16px;font-weight:800;cursor:pointer}.cart-button{background:var(--blue);color:white}.hero{min-height:650px;padding:70px 7vw;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:24px;background:radial-gradient(circle at 75% 40%,#c6edff 0,transparent 36%),linear-gradient(120deg,#f8fcff,#e6f5ff)}.hero-copy{max-width:590px;z-index:1}.eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;color:#1596d6}.hero h1{font-size:clamp(42px,5.4vw,76px);line-height:1.04;letter-spacing:-3px;margin:22px 0;color:#073a78}.hero-copy>p,.section-heading>p,.game-section p{font-size:17px;line-height:1.8;color:#617c96;max-width:490px}.hero-actions{display:flex;gap:12px;margin:30px 0}.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:14px 24px;font-weight:800;cursor:pointer;transition:.2s}.button:hover{transform:translateY(-2px)}.primary{background:linear-gradient(120deg,#0878d7,#0649aa);color:white;box-shadow:0 10px 25px #0756b833}.secondary{border:1px solid #bdd8eb;color:#0756b8;background:#ffffffa8}.hero-badge{display:inline-block;border:1px solid #b9dff4;border-radius:20px;padding:8px 15px;color:#176ba9;font-weight:800;font-size:12px}.hero-visual{display:flex;justify-content:center;align-items:center}.hero-visual img{width:min(100%,700px);height:490px;object-fit:contain;filter:drop-shadow(0 25px 30px #14558a22);mix-blend-mode:multiply}.stats-section,.section{padding:90px 7vw}.stats-section{background:white;text-align:center}.stats-section h2,.section-heading h2,.game-section h2{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;margin:12px 0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}.stat-card{background:#f1f9ff;border:1px solid #deeffa;border-radius:20px;padding:25px 15px;display:grid;gap:8px}.stat-card strong{font-size:31px;color:#0874c9}.stat-card span{color:#66809b;font-size:13px}.products-section{background:linear-gradient(180deg,#f1f9ff,#e8f6ff)}.section-heading{text-align:center;margin-bottom:42px}.section-heading>p{margin:8px auto}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:auto}.product-card{position:relative;background:white;border:1px solid #dcecf8;border-radius:24px;padding:24px;text-align:center;box-shadow:0 12px 35px #164b7510}.product-card.featured{border:2px solid #48b9ee;transform:translateY(-8px)}.product-card img{height:230px;width:100%;object-fit:contain}.product-card h3{font-size:20px;margin:10px 0 4px}.product-card p{color:var(--muted);font-size:13px}.price{display:block;font-size:23px;color:var(--blue);margin:16px}.popular-tag{position:absolute;top:14px;right:14px;background:#dff5ff;color:#0874c9;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:800}.full{width:100%}.price-note{text-align:center;font-size:12px;color:#7890a7;margin:24px}.addons{max-width:800px;margin:35px auto 0;background:white;border-radius:20px;padding:22px 26px;border:1px solid #dcecf8}.addons h3{margin-top:0}.addons label{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #edf3f8;color:#4f6b85}.addons b{margin-left:auto;color:#0756b8}.journey-section{background:white}.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.journey-grid article{padding:30px;border-radius:22px;background:#f1f9ff;border:1px solid #deeffa}.journey-icon{width:52px;height:52px;border-radius:16px;background:#d9f2ff;color:#0874c9;display:grid;place-items:center;font-size:27px}.journey-grid h3{margin-bottom:8px}.journey-grid p{color:#6b849b;line-height:1.7;font-size:14px}.game-section{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:linear-gradient(120deg,#eaf8ff,#d7efff)}.game-panel{min-height:250px;border-radius:28px;background:linear-gradient(150deg,#0a70c9,#052d69);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;position:relative;overflow:hidden}.score{position:absolute;top:20px;right:24px}.game-drop{font-size:75px;filter:drop-shadow(0 8px 15px #001c4c88);margin-bottom:16px}footer{padding:45px 7vw;background:#052d62;color:#c8e7ff}footer .logo{color:white}footer p{margin:14px 0 25px}footer small{color:#8fb8d9}.drawer-backdrop{position:fixed;inset:0;background:#001b3c80;z-index:30;display:flex;justify-content:flex-end}.cart-drawer{width:min(480px,100%);height:100%;overflow:auto;background:white;padding:26px;box-shadow:-15px 0 45px #001a3d30}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eef5;padding-bottom:15px}.drawer-head h2{margin:0}.drawer-head button{border:0;background:#edf7ff;border-radius:50%;width:38px;height:38px;font-size:25px;cursor:pointer}.empty-cart{padding:30px 0;color:#7890a7}.cart-line{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #edf2f7}.cart-line img{width:78px;height:90px;object-fit:contain}.cart-line-info{flex:1;display:grid;gap:7px}.cart-line-info small{color:#67819a}.quantity{display:flex;align-items:center;gap:12px}.quantity button{border:1px solid #cfe2f0;background:white;color:#0756b8;border-radius:8px;width:28px;height:28px;cursor:pointer}.totals{padding:16px 0;border-bottom:1px solid #e6eef5}.totals p{display:flex;justify-content:space-between;color:#607b94}.totals .grand-total{font-size:20px;color:#073a78}.checkout-form{display:grid;gap:13px;padding-top:18px}.checkout-form h3{margin:0}.checkout-form label{display:grid;gap:7px;font-size:13px;color:#536f88}.checkout-form input,.checkout-form select{width:100%;border:1px solid #d4e4ef;border-radius:11px;padding:13px;background:#fbfdff;color:#123b60;outline-color:#58bce9}.notice{font-size:11px;line-height:1.6;color:#8095a8;background:#f3f8fc;padding:10px;border-radius:10px}.checkout-form button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:850px){.site-header{padding:0 4vw}.site-header nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding:55px 6vw}.hero-copy{margin:auto}.hero-copy>p{margin:0 auto}.hero-actions{justify-content:center}.hero-visual img{height:370px}.stats-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:1fr 1fr}.journey-grid{grid-template-columns:1fr}.game-section{grid-template-columns:1fr}.product-card.featured{transform:none}}
+@media(max-width:560px){.site-header{height:68px}.logo{font-size:21px;letter-spacing:4px}.cart-button{font-size:0;padding:10px 13px}.cart-button::first-letter{font-size:16px}.hero h1{font-size:43px;letter-spacing:-2px}.hero-visual img{height:290px}.section,.stats-section{padding:65px 5vw}.product-grid{grid-template-columns:1fr}.product-card img{height:210px}.stats-grid{gap:10px}.stat-card{padding:18px 8px}.addons{padding:18px}.addons label{font-size:13px}}
+
+
+============================================================
+FILE: app/layout.tsx
+============================================================
+
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "ZINNUR — Оби нӯшокӣ",
+  description: "Оби нӯшокии ZINNUR барои хона ва кор.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="tg"><body>{children}</body></html>;
+}
+
+
+============================================================
+FILE: app/page.tsx
+============================================================
+
+ "use client";
+
+import { useMemo, useState } from "react";
+import type { Language, TranslationKey } from "@/lib/translations";
+import { translations } from "@/lib/translations";
+
+type Product = { id: string; name: TranslationKey; count: number; price: number; image: string };
+
+const products: Product[] = [
+  { id: "single", name: "single", count: 1, price: 35, image: "/images/single.png" },
+  { id: "home", name: "homePack", count: 2, price: 65, image: "/images/home-pack.png" },
+  { id: "office", name: "officePack", count: 4, price: 120, image: "/images/office-pack.png" },
+];
+
+export default function Home() {
+  const [lang, setLang] = useState<Language>("tg");
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [pump, setPump] = useState(false);
+  const [deposit, setDeposit] = useState(false);
+  const [score, setScore] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
+  const t = (key: TranslationKey) => translations[lang][key];
+
+  const items = useMemo(
+    () => products.filter((p) => cart[p.id]).map((p) => ({ ...p, qty: cart[p.id] })),
+    [cart]
+  );
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0)
+    + (pump ? 85 : 0) + (deposit ? 30 : 0);
+  const delivery = subtotal >= 100 || subtotal === 0 ? 0 : 10;
+  const total = subtotal + delivery;
+
+  function addProduct(id: string) {
+    setCart((current) => ({ ...current, [id]: (current[id] || 0) + 1 }));
+    setCartOpen(true);
+  }
+  function changeQty(id: string, delta: number) {
+    setCart((current) => {
+      const next = { ...current, [id]: Math.max(0, (current[id] || 0) + delta) };
+      if (!next[id]) delete next[id];
+      return next;
+    });
+  }
+
+  return (
+    <main>
+      <header className="site-header">
+        <a className="logo" href="#home">ZINNUR<span>®</span></a>
+        <nav>
+          <a href="#home">{t("navHome")}</a><a href="#products">{t("navProducts")}</a>
+          <a href="#about">{t("navAbout")}</a><a href="#contact">{t("navContact")}</a>
+        </nav>
+        <div className="header-actions">
+          <button className="lang-switch" onClick={() => setLang(lang === "tg" ? "ru" : "tg")} aria-label="Change language">
+            {lang === "tg" ? "РУС" : "ТҶ"}
+          </button>
+          <button className="cart-button" onClick={() => setCartOpen(true)}>♧ {t("cartTitle")} ({items.reduce((s, i) => s + i.qty, 0)})</button>
+        </div>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <span className="eyebrow">{t("heroEyebrow")}</span>
+          <h1>{t("heroTitle")}</h1>
+          <p>{t("heroText")}</p>
+          <div className="hero-actions">
+            <a className="button primary" href="#products">{t("heroCta")}</a>
+            <a className="button secondary" href="#about">{t("heroSecondary")}</a>
+          </div>
+          <span className="hero-badge">19L · {t("badge")}</span>
+        </div>
+        <div className="hero-visual">
+          <img src="/images/hero.png" alt="ZINNUR 19L drinking water" />
+        </div>
+      </section>
+
+      <section className="stats-section">
+        <h2>{t("statsTitle")}</h2>
+        <div className="stats-grid">
+          {[["19L", "statOne"], ["⌂", "statTwo"], ["▦", "statThree"], ["↗", "statFour"]].map(([value, key]) =>
+            <article className="stat-card" key={key}><strong>{value}</strong><span>{t(key as TranslationKey)}</span></article>
+          )}
+        </div>
+      </section>
+
+      <section className="products-section section" id="products">
+        <div className="section-heading"><span className="eyebrow">ZINNUR</span><h2>{t("productsTitle")}</h2><p>{t("productsText")}</p></div>
+        <div className="product-grid">
+          {products.map((p, index) => <article className={`product-card ${index === 1 ? "featured" : ""}`} key={p.id}>
+            {index === 1 && <span className="popular-tag">{t("popular")}</span>}
+            <img src={p.image} alt={t(p.name)} onError={(e) => { e.currentTarget.src = "/images/single.png"; }} />
+            <h3>{t(p.name)}</h3><p>{p.count} × 19L</p>
+            <strong className="price">{p.price} сомонӣ</strong>
+            <button className="button primary full" onClick={() => addProduct(p.id)}>{t("select")}</button>
+          </article>)}
+        </div>
+        <p className="price-note">{t("currencyNote")}</p>
+        <div className="addons">
+          <h3>{t("addOns")}</h3>
+          <label><input type="checkbox" checked={pump} onChange={(e) => setPump(e.target.checked)} /> {t("pump")} <b>+85 сомонӣ</b></label>
+          <label><input type="checkbox" checked={deposit} onChange={(e) => setDeposit(e.target.checked)} /> {t("deposit")} <b>+30 сомонӣ</b></label>
+        </div>
+      </section>
+
+      <section className="journey-section section" id="about">
+        <div className="section-heading"><span className="eyebrow">ZINNUR</span><h2>{t("journeyTitle")}</h2><p>{t("journeyText")}</p></div>
+        <div className="journey-grid">
+          <article><div className="journey-icon">⌖</div><h3>{t("source")}</h3><p>{t("sourceText")}</p></article>
+          <article><div className="journey-icon">✧</div><h3>{t("purification")}</h3><p>{t("purificationText")}</p></article>
+          <article><div className="journey-icon">↗</div><h3>{t("delivery")}</h3><p>{t("deliveryText")}</p></article>
+        </div>
+      </section>
+
+      <section className="game-section section">
+        <div><span className="eyebrow">ZINNUR FUN</span><h2>{t("gameTitle")}</h2><p>{t("gameText")}</p></div>
+        <div className="game-panel"><div className="score">{t("score")}: {score}</div><div className="game-drop">💧</div>
+          <button className="button primary" onClick={() => setScore((s) => s + 1)}>{t("play")}</button>
+        </div>
+      </section>
+
+      <footer id="contact"><a className="logo" href="#home">ZINNUR<span>®</span></a><p>{t("footerText")}</p><small>© {new Date().getFullYear()} ZINNUR. {t("rights")}</small></footer>
+
+      {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}>
+        <aside className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+          <div className="drawer-head"><h2>{t("cartTitle")}</h2><button onClick={() => setCartOpen(false)}>×</button></div>
+          {items.length === 0 ? <p className="empty-cart">{t("emptyCart")}</p> : items.map((item) =>
+            <div className="cart-line" key={item.id}>
+              <img src={item.image} alt="" /><div className="cart-line-info"><b>{t(item.name)}</b><small>{item.price} сомонӣ</small>
+                <div className="quantity"><button onClick={() => changeQty(item.id, -1)}>−</button><span>{item.qty}</span><button onClick={() => changeQty(item.id, 1)}>+</button></div>
+              </div>
+            </div>
+          )}
+          <div className="totals"><p><span>{t("subtotal")}</span><b>{subtotal} сомонӣ</b></p><p><span>{t("deliveryFee")}</span><b>{delivery} сомонӣ</b></p><p className="grand-total"><span>{t("total")}</span><b>{total} сомонӣ</b></p></div>
+          <form className="checkout-form" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
+            <h3>{t("checkout")}</h3>
+            <label>{t("address")}<input required placeholder={t("addressPlaceholder")} /></label>
+            <label>{t("phone")}<input required placeholder={t("phonePlaceholder")} /></label>
+            <label>{t("time")}<select required defaultValue=""><option value="" disabled>{t("timeChoose")}</option><option>{t("morning")}</option><option>{t("afternoon")}</option><option>{t("evening")}</option></select></label>
+            <button className="button primary full" type="submit" disabled={items.length === 0}>{t("placeOrder")}</button>
+            {submitted && <p className="notice">{t("orderNotice")}</p>}
+          </form>
+          <p className="notice">{t("orderNotice")}</p>
+        </aside>
+      </div>}
+    </main>
+  );
+}
+
+
+============================================================
+FILE: eslint.config.mjs
+============================================================
+
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+
+
+============================================================
+FILE: next.config.ts
+============================================================
+
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  experimental: {
+    agentFeedback: true,
+  },
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+
+
+============================================================
+FILE: package.json
+============================================================
+
+{
+  "name": "aquora",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.92.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
+
+
+============================================================
+FILE: public/file.svg
+============================================================
+
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+
+============================================================
+FILE: public/globe.svg
+============================================================
+
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+
+============================================================
+FILE: public/next.svg
+============================================================
+
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+
+============================================================
+FILE: public/vercel.svg
+============================================================
+
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+
+============================================================
+FILE: public/window.svg
+============================================================
+
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+
+============================================================
+FILE: tsconfig.json
+============================================================
+
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+
