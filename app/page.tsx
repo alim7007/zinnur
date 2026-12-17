@@ -2,41 +2,47 @@
 
 import { useEffect, useMemo, useState } from "react";
 import gsap from "gsap";
-import { ShoppingBag, Mountain, Sparkles, Truck } from "lucide-react";
+import { ShoppingBag, Droplets, Truck, Repeat } from "lucide-react";
 import type { Language, TranslationKey } from "@/lib/translations";
 import { translations } from "@/lib/translations";
 import Preloader from "@/components/Preloader";
 import WaterJug from "@/components/WaterJug";
 import Game from "@/components/Game";
-import CartDrawer, { FREE_FROM } from "@/components/CartDrawer";
+import CartDrawer from "@/components/CartDrawer";
 
-type Product = {
-  id: string;
-  name: TranslationKey;
-  count: number;
-  price: number;
-};
+type Product = { id: string; name: TranslationKey; price: number };
 
 const products: Product[] = [
-  { id: "single", name: "single", count: 1, price: 35 },
-  { id: "home", name: "homePack", count: 2, price: 65 },
-  { id: "office", name: "officePack", count: 4, price: 120 },
+  { id: "first", name: "firstTitle", price: 65 },
+  { id: "refill", name: "refillTitle", price: 17 },
 ];
 
 const stats: [string, TranslationKey][] = [
   ["7.4", "statPh"],
-  ["0 PPM", "statPpm"],
+  ["19 PPM", "statPpm"],
   ["100%", "statMin"],
-  ["7×", "statFilter"],
+  ["9×", "statFilter"],
 ];
+
+const phones = ["+992 941 7070 07", "+992 942 7070 07", "+992 943 7070 07"];
+
+function Phones() {
+  return (
+    <div className="phones">
+      {phones.map((p) => (
+        <a key={p} href={`tel:${p.replace(/\s/g, "")}`}>
+          {p}
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   const [lang, setLang] = useState<Language>("tg");
   const [loaded, setLoaded] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<Record<string, number>>({});
-  const [pump, setPump] = useState(false);
-  const [deposit, setDeposit] = useState(false);
   const t = (key: TranslationKey): string => translations[lang][key];
 
   const items = useMemo(
@@ -46,12 +52,7 @@ export default function Home() {
         .map((p) => ({ ...p, qty: cart[p.id] })),
     [cart],
   );
-  const subtotal =
-    items.reduce((s, i) => s + i.price * i.qty, 0) +
-    (pump ? 85 : 0) +
-    (deposit ? 30 : 0);
-  const delivery = subtotal === 0 || subtotal >= FREE_FROM ? 0 : 10;
-  const total = subtotal + delivery;
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
   const count = items.reduce((s, i) => s + i.qty, 0);
 
   function addProduct(id: string) {
@@ -66,7 +67,6 @@ export default function Home() {
     });
   }
 
-  // scroll reveal
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -83,7 +83,6 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
-  // hero entrance after preloader
   useEffect(() => {
     if (!loaded) return;
     const ctx = gsap.context(() => {
@@ -137,8 +136,8 @@ export default function Home() {
 
       <section className="hero" id="home">
         <div className="hero-copy">
-          <span className="eyebrow">{t("heroEyebrow")}</span>
-          <h1>{t("heroTitle")}</h1>
+          <h1 className="hero-brand">{t("heroEyebrow")}</h1>
+          <h2 className="hero-sub">{t("heroTitle")}</h2>
           <p>{t("heroText")}</p>
           <div className="hero-actions">
             <a className="button primary" href="#products">
@@ -149,6 +148,7 @@ export default function Home() {
             </a>
           </div>
           <span className="hero-badge">{t("badge")}</span>
+          <Phones />
         </div>
         <div className="hero-visual" />
       </section>
@@ -163,99 +163,79 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="price-note">{t("statsNote")}</p>
       </section>
 
       <section className="products-section section" id="products">
         <div className="section-heading reveal">
           <span className="eyebrow">ZINNUR</span>
-          <h2>{t("productsTitle")}</h2>
-          <p>{t("productsText")}</p>
+          <h2>{t("orderTitle")}</h2>
+          <p>{t("orderText")}</p>
         </div>
-        <div className="product-grid">
+        <div className="order-grid">
           {products.map((p, i) => (
             <article
-              className={`product-card reveal ${i === 1 ? "featured" : ""}`}
+              className={`order-card reveal ${i === 1 ? "refill" : ""}`}
               key={p.id}
             >
-              {i === 1 && <span className="popular-tag">{t("popular")}</span>}
+              <span className="step-badge">{i + 1}</span>
               <div className="bottles">
-                {Array.from({ length: p.count }).map((_, k) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={k}
-                    src="/images/single.png"
-                    alt={t(p.name)}
-                    style={{
-                      height: p.count === 1 ? 200 : p.count === 2 ? 170 : 125,
-                    }}
-                  />
-                ))}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/single.png"
+                  alt={t(p.name)}
+                  style={{ height: 180 }}
+                />
               </div>
               <h3>{t(p.name)}</h3>
-              <p>{p.count} × 20L</p>
-              <strong className="price">
+              <p>{t(i === 0 ? "firstDesc" : "refillDesc")}</p>
+              <strong className="big-price">
                 {p.price} {cur}
               </strong>
+              <small className="per">{t("perBottle")}</small>
               <button
                 className="button primary full"
                 onClick={() => addProduct(p.id)}
               >
-                {t("select")}
+                {t("add")}
               </button>
             </article>
           ))}
         </div>
-        <p className="price-note">{t("currencyNote")}</p>
-        <div className="addons reveal">
-          <h3>{t("addOns")}</h3>
-          <label>
-            <input
-              type="checkbox"
-              checked={pump}
-              onChange={(e) => setPump(e.target.checked)}
-            />{" "}
-            {t("pump")} <b>+85 {cur}</b>
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={deposit}
-              onChange={(e) => setDeposit(e.target.checked)}
-            />{" "}
-            {t("deposit")} <b>+30 {cur}</b>
-          </label>
-        </div>
+        <p className="free-line">✓ {t("freeDelivery")}</p>
       </section>
 
       <section className="journey-section section" id="about">
         <div className="section-heading reveal">
           <span className="eyebrow">ZINNUR</span>
-          <h2>{t("journeyTitle")}</h2>
-          <p>{t("journeyText")}</p>
+          <h2>{t("howTitle")}</h2>
+          <p>{t("howText")}</p>
         </div>
         <div className="journey-grid">
           <article className="reveal">
             <div className="journey-icon">
-              <Mountain />
+              <Droplets />
             </div>
-            <h3>{t("source")}</h3>
-            <p>{t("sourceText")}</p>
-          </article>
-          <article className="reveal">
-            <div className="journey-icon">
-              <Sparkles />
-            </div>
-            <h3>{t("purification")}</h3>
-            <p>{t("purificationText")}</p>
+            <h3>{t("how1")}</h3>
+            <p>{t("how1Text")}</p>
           </article>
           <article className="reveal">
             <div className="journey-icon">
               <Truck />
             </div>
-            <h3>{t("delivery")}</h3>
-            <p>{t("deliveryText")}</p>
+            <h3>{t("how2")}</h3>
+            <p>{t("how2Text")}</p>
           </article>
+          <article className="reveal">
+            <div className="journey-icon">
+              <Repeat />
+            </div>
+            <h3>{t("how3")}</h3>
+            <p>{t("how3Text")}</p>
+          </article>
+        </div>
+        <div className="about-contacts reveal">
+          <h3>{t("contactsTitle")}</h3>
+          <Phones />
         </div>
       </section>
 
@@ -273,6 +253,7 @@ export default function Home() {
           ZINNUR<span>®</span>
         </a>
         <p>{t("footerText")}</p>
+        <Phones />
         <small>
           © {new Date().getFullYear()} ZINNUR. {t("rights")}
         </small>
@@ -282,10 +263,6 @@ export default function Home() {
         <CartDrawer
           t={t}
           items={items}
-          pump={pump}
-          deposit={deposit}
-          subtotal={subtotal}
-          delivery={delivery}
           total={total}
           onQty={changeQty}
           onClose={() => setCartOpen(false)}

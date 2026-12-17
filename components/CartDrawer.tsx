@@ -1,45 +1,51 @@
 "use client";
-import { useState } from "react";
 import { X, Plus, Minus } from "lucide-react";
 import type { TranslationKey } from "@/lib/translations";
 
-export const FREE_FROM = 100;
 export type CartItem = {
   id: string;
   name: TranslationKey;
-  count: number;
   price: number;
   qty: number;
 };
 
+const WHATSAPP = "992941707007";
+
 type Props = {
   t: (k: TranslationKey) => string;
   items: CartItem[];
-  pump: boolean;
-  deposit: boolean;
-  subtotal: number;
-  delivery: number;
   total: number;
   onQty: (id: string, delta: number) => void;
   onClose: () => void;
 };
 
-export default function CartDrawer({
-  t,
-  items,
-  pump,
-  deposit,
-  subtotal,
-  delivery,
-  total,
-  onQty,
-  onClose,
-}: Props) {
-  const [slot, setSlot] = useState<TranslationKey | "">("");
-  const [submitted, setSubmitted] = useState(false);
+export default function CartDrawer({ t, items, total, onQty, onClose }: Props) {
   const cur = t("currency");
-  const progress = Math.min(100, (subtotal / FREE_FROM) * 100);
-  const slots: TranslationKey[] = ["morning", "afternoon", "evening"];
+
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const address = String(data.get("address") || "");
+    const phone = String(data.get("phone") || "");
+
+    const lines = items.map(
+      (it) => `• ${t(it.name)} × ${it.qty} = ${it.price * it.qty} ${cur}`,
+    );
+    const text = [
+      "Новый заказ ZINNUR",
+      "",
+      ...lines,
+      "",
+      `Итого: ${total} ${cur}`,
+      `Адрес: ${address}`,
+      `Телефон: ${phone}`,
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,
+      "_blank",
+    );
+  }
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
@@ -51,27 +57,14 @@ export default function CartDrawer({
           </button>
         </div>
 
-        <div className="free-bar">
-          <p>
-            {subtotal >= FREE_FROM
-              ? t("freeDone")
-              : `${t("freeLeft")} ${FREE_FROM - subtotal} ${cur}`}
-          </p>
-          <div className="bar">
-            <div style={{ width: `${progress}%` }} />
-          </div>
-        </div>
-
         {items.length === 0 ? (
           <p className="empty-cart">{t("emptyCart")}</p>
         ) : (
           items.map((it) => (
             <div className="cart-line" key={it.id}>
               <div className="cart-thumb">
-                {Array.from({ length: Math.min(it.count, 4) }).map((_, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={i} src="/images/single.png" alt="" />
-                ))}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/single.png" alt="" />
               </div>
               <div className="cart-line-info">
                 <b>{t(it.name)}</b>
@@ -91,29 +84,11 @@ export default function CartDrawer({
             </div>
           ))
         )}
-        {pump && (
-          <p className="extra-line">
-            <span>{t("pump")}</span>
-            <b>85 {cur}</b>
-          </p>
-        )}
-        {deposit && (
-          <p className="extra-line">
-            <span>{t("deposit")}</span>
-            <b>30 {cur}</b>
-          </p>
-        )}
 
         <div className="totals">
           <p>
-            <span>{t("subtotal")}</span>
-            <b>
-              {subtotal} {cur}
-            </b>
-          </p>
-          <p>
             <span>{t("deliveryFee")}</span>
-            <b>{delivery === 0 ? t("free") : `${delivery} ${cur}`}</b>
+            <b>{t("free")}</b>
           </p>
           <p className="grand-total">
             <span>{t("total")}</span>
@@ -123,43 +98,27 @@ export default function CartDrawer({
           </p>
         </div>
 
-        <form
-          className="checkout-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSubmitted(true);
-          }}
-        >
+        <form className="checkout-form" onSubmit={submit}>
           <h3>{t("checkout")}</h3>
           <label>
             {t("address")}
-            <input required placeholder={t("addressPlaceholder")} />
+            <input
+              name="address"
+              required
+              placeholder={t("addressPlaceholder")}
+            />
           </label>
           <label>
             {t("phone")}
-            <input required placeholder={t("phonePlaceholder")} />
+            <input name="phone" required placeholder={t("phonePlaceholder")} />
           </label>
-          <div className="slots-title">{t("time")}</div>
-          <div className="slots">
-            {slots.map((s) => (
-              <button
-                type="button"
-                key={s}
-                className={slot === s ? "active" : ""}
-                onClick={() => setSlot(s)}
-              >
-                {t(s)}
-              </button>
-            ))}
-          </div>
           <button
             className="button primary full"
             type="submit"
-            disabled={items.length === 0 || !slot}
+            disabled={items.length === 0}
           >
             {t("placeOrder")}
           </button>
-          {submitted && <p className="notice">{t("orderNotice")}</p>}
         </form>
       </aside>
     </div>
